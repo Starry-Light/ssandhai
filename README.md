@@ -25,7 +25,7 @@ Import **Starry-Light/ssandhai** into Vercel. Choose **Other** as the framework,
 
 ## Edit content
 
-- **src/content.js**: categories, sample stories, event announcements, club descriptions, gallery, quiz, contact details and logo paths.
+- **src/content.js**: categories, sample stories, event announcements, club descriptions, quiz, contact details and logo paths.\n- **src/photos.js**: community photo captions, dimensions, source references and bilingual photographer credits.
 - **src/saaral-story.js**: the complete supplied Saaral feature, with a Tamil translation. The standalone stray word “canvas” was removed from the supplied copy.
 - **styles.css**: colours, layout, typography and responsive rules.
 - **assets/**: illustrations, future photographs, logos and media.
@@ -45,7 +45,7 @@ The original SSN attachment could not be downloaded from the restricted build en
 
 ## Photos and multimedia
 
-All current artwork is local SVG illustration. The archive explicitly labels it as a placeholder rather than historical photography. To use a photo, save it in assets and set an entry's or gallery item's `art` field to its absolute asset path, for example `/assets/saaral-performance.jpg`. Use its bilingual title as descriptive alt text.
+The archive contains 37 distinct community photographs of Saaral, with photographer credits supplied by contributor folders. Four photographs have no recorded photographer and are explicitly labelled. Unrelated craft and food examples retain their SVG illustrations. To add a community photo, save a compressed WebP file in assets/photos and add its metadata to src/photos.js, including id, src, width, height, title, alt, group and credit in both languages. Set an article’s `photo` field to the photo ID to display it with its credit. Do not infer a photographer from a similar filename.
 
 Articles accept an optional `media` array:
 
@@ -72,3 +72,5 @@ Google Fonts is an optional external enhancement; system and Tamil font fallback
 ## Before launch
 
 Replace the two logo placeholders; review Tamil translations with the team; add approved contact details and photographs; replace or approve remaining sample content; check the deployed site visually at desktop and mobile sizes.
+
+## Community photo processing\n\nThe supplied OneDrive_1_11-30-2026 folder contains originals, renamed selections and duplicate copies. Exact SHA-256 duplicates were removed before publication. The 37 distinct photographs were auto-oriented and compressed to WebP quality 82, with a maximum dimension of 1600 pixels and no upscaling. Published copies total 3,777,684 bytes versus 376,687,996 bytes for the distinct originals (99.0% reduction). Original files are unchanged and excluded from Git and the production build. Embedded EXIF data is not copied to the web images.\n\nCredits follow named contributor folders. Exact duplicate content lets renamed selections retain their original photographer. Four unmatched selections have no recorded photographer; no attribution was guessed. See PHOTO_CREDITS.md for the source mapping. Photo captions are descriptive: filenames alone are not treated as proof of a performance type when the image visibly differs.\n

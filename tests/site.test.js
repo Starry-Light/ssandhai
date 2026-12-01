@@ -22,7 +22,12 @@ test('content IDs are unique and references resolve', async () => {
     assert.ok(categories.some(c => c.id === e.category));
     await access('assets/' + e.art + '.svg');
   }
-  for (const g of gallery) await access('assets/' + g.art + '.svg');
+  for (const g of gallery) {
+    await access(g.src.slice(1));
+    assert.ok(g.credit.en && g.credit.ta);
+    assert.ok(g.width > 0 && g.height > 0);
+  }
+  assert.equal(new Set(gallery.map(g => g.sourceSha256)).size, gallery.length);
 });
 test('the full Saaral article is preserved and distinguished from samples', () => {
   assert.equal(saaralStory.sample, false);
@@ -74,8 +79,14 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(panel.innerHTML.includes('5 / 5'));
   clickAction('start-quiz');assert.ok(panel.innerHTML.includes('1 / 5'));
   clickAction('language');assert.equal(document.documentElement.lang,'en');
-  location.pathname='/archive';pop();clickAction('',{filter:'craft'});
-  assert.ok(app.innerHTML.includes('2 illustrations'));
+  location.pathname='/archive';pop();clickAction('',{filter:'music'});
+  assert.ok(app.innerHTML.includes('3 photographs'));
+  assert.ok(app.innerHTML.includes('Photo: Mallesh'));
+  clickAction('',{gallery:gallery.find(g=>g.group==='music').id});
+  assert.equal(viewer.open,true);
+  assert.ok(viewer.innerHTML.includes('Mallesh'));
+  assert.ok(!viewer.innerHTML.includes('Photo placeholder'));
+  clickAction('close-viewer');assert.equal(viewer.open,false);
 });
 test('Vercel output contains every module and local asset', async () => {
   for(const file of ['index.html','styles.css','src/app.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg'])await access('dist/'+file);

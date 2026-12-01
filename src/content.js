@@ -30,14 +30,8 @@ export const clubs = [
   { name:bi('Koothu Pattarai','கூத்துப் பட்டறை'),description:bi('A space to feature theatre, performance and heritage practice. Official club details and links will be added here.','நாடகம், நிகழ்த்துக்கலை, மரபுப் பயிற்சிகளை அறிமுகப்படுத்தும் இடம். அதிகாரப்பூர்வ விவரங்களும் இணைப்புகளும் பின்னர் சேர்க்கப்படும்.'),url:null },
   { name:bi('Saaral Mandram','சாரல் மன்றம்'),description:bi('A space to feature language, literature and cultural expression. Official club details and links will be added here.','மொழி, இலக்கியம், பண்பாட்டு வெளிப்பாடுகளை அறிமுகப்படுத்தும் இடம். அதிகாரப்பூர்வ விவரங்களும் இணைப்புகளும் பின்னர் சேர்க்கப்படும்.'),url:null },
 ];
-export const gallery = [
-  { id:'g1',art:'basket',group:'craft',title:bi('The art of weaving','பின்னல் கலை')},
-  { id:'g2',art:'kolam',group:'practice',title:bi('Lines of welcome','வரவேற்பின் கோடுகள்')},
-  { id:'g3',art:'flowers',group:'practice',title:bi('Flowers & familiar rituals','மலர்களும் மரபுகளும்')},
-  { id:'g4',art:'arts',group:'art',title:bi('Expressions of folk art','நாட்டுப்புறக் கலை வெளிப்பாடுகள்')},
-  { id:'g5',art:'food',group:'food',title:bi('From our kitchens','நம் சமையலறையிலிருந்து')},
-  { id:'g6',art:'basket',group:'craft',title:bi('Made by hand','கைகளால் உருவானவை')},
-];
+// Community photographs and credits are maintained in photos.js.
+export { photos as gallery } from './photos.js';
 export const questions = [
   {prompt:bi('Which traditional art is made with dots and looping lines at a doorstep?','வாசலில் புள்ளிகளையும் வளைந்த கோடுகளையும் கொண்டு உருவாக்கப்படும் கலை எது?'),options:[bi('Kolam','கோலம்'),bi('Weaving','நெசவு'),bi('Pottery','மண்பாண்டம்')],answer:0,explanation:bi('Kolam is a threshold art often created using dots and interlacing lines.','கோலம் என்பது புள்ளிகளையும் பின்னிய கோடுகளையும் பயன்படுத்தும் வாசல் கலை.')},
   {prompt:bi('What does “koodai” refer to in Tamil?','தமிழில் “கூடை” என்பது எதைக் குறிக்கிறது?'),options:[bi('A lamp','விளக்கு'),bi('A basket','கூடை'),bi('A song','பாடல்')],answer:1,explanation:bi('Koodai is the Tamil word for basket.','Koodai என்பது கூடையைக் குறிக்கும் தமிழ்ச் சொல்.')},

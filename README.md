@@ -36,10 +36,10 @@ The People section remains on hold. Team profiles and testimonials are not publi
 
 ## Logos
 
-The left SSN and right Sandhai logo positions are ready. The current SSN SVG is a temporary text approximation; the right Sandhai wordmark is a typographic placeholder, not an official logo. Replace these before public launch:
+The right header uses the approved SSN Sandhai marketplace logo at assets/sandhai-logo.png. It combines a market canopy, woven basket and the bilingual Sandhai wordmark. The left SSN SVG remains a temporary text approximation; replace it with the official supplied SSN image before public launch:
 
 1. Save the official supplied SSN image as **assets/ssn-logo.png** and change `settings.ssnLogo` in src/content.js.
-2. Save the official Sandhai logo and set `settings.sandhaiLogo` to its path.
+The Sandhai logo path is configured in `settings.sandhaiLogo` and scales responsively for mobile headers.
 
 The original SSN attachment could not be downloaded from the restricted build environment, so it is not represented as an official image in this source.
 
@@ -71,7 +71,7 @@ Google Fonts is an optional external enhancement; system and Tamil font fallback
 
 ## Before launch
 
-Replace the two logo placeholders; review Tamil translations with the team; add approved contact details and photographs; replace or approve remaining sample content; check the deployed site visually at desktop and mobile sizes.
+Replace the SSN logo placeholder; review Tamil translations with the team; add approved contact details and photographs; replace or approve remaining sample content; check the deployed site visually at desktop and mobile sizes.
 
 ## Community photo processing\n\nThe supplied OneDrive_1_11-30-2026 folder contains originals, renamed selections and duplicate copies. Exact SHA-256 duplicates were removed before publication. The 37 distinct photographs were auto-oriented and compressed to WebP quality 82, with a maximum dimension of 1600 pixels and no upscaling. Published copies total 3,777,684 bytes versus 376,687,996 bytes for the distinct originals (99.0% reduction). Original files are unchanged and excluded from Git and the production build. Embedded EXIF data is not copied to the web images.\n\nCredits follow named contributor folders. Exact duplicate content lets renamed selections retain their original photographer. Four unmatched selections have no recorded photographer; no attribution was guessed. See PHOTO_CREDITS.md for the source mapping. Photo captions are descriptive: filenames alone are not treated as proof of a performance type when the image visibly differs.\n
 ## Weaving video and heritage games

@@ -2,7 +2,7 @@
 export const bi = (en, ta) => ({ en, ta });
 export const settings = {
   ssnLogo: '/assets/ssn-logo.svg', // Replace with /assets/ssn-logo.png when the original is available.
-  sandhaiLogo: null, // Set to a supplied logo path. A typographic placeholder is shown until then.
+  sandhaiLogo: '/assets/sandhai-logo.png', // Approved SSN Sandhai marketplace logo.
   contactEmail: null,
   socialLinks: [],
   showPeople: false,

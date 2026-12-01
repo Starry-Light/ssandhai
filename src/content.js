@@ -80,3 +80,19 @@ export const purpose = {
     }
   ]
 };
+
+// Introductory brief supplied by the SSN Sandhai team.
+export const aboutBrief = [
+  {
+    "en": "SSNandhai is a campus digital archive that documents cultural heritage surrounding SSN, making them accessible through a curation of stories, material crafts, and cultural practices.",
+    "ta": "SSNandhai என்பது SSN-ஐச் சுற்றியுள்ள பண்பாட்டு மரபைப் பதிவு செய்யும் வளாக மின்னணுக் காப்பகம். கதைகள், கைவினைப் பொருட்கள் மற்றும் பண்பாட்டுப் பழக்கங்களைத் தொகுத்து வழங்குவதன் மூலம், அவற்றை அனைவரும் அணுகக்கூடியதாக மாற்றுகிறது."
+  },
+  {
+    "en": "Inspired by the traditional sandhai, the bustling local market where people gather to trade, share stories, and exchange knowledge, it brings students, staff, and non-teaching staff together to discover, document, and celebrate the crafts, culture, and stories around us.",
+    "ta": "மக்கள் வணிகம் செய்யவும், கதைகளைப் பகிரவும், அறிவைப் பரிமாறவும் கூடும் பரபரப்பான உள்ளூர் சந்தையின் உணர்வில் உருவான இத்தளம், நம்மைச் சுற்றியுள்ள கைவினைகள், பண்பாடு மற்றும் கதைகளைக் கண்டறிந்து, பதிவு செய்து, கொண்டாட மாணவர்கள், பணியாளர்கள் மற்றும் ஆசிரியரல்லாத பணியாளர்களை ஒன்றிணைக்கிறது."
+  },
+  {
+    "en": "SSNsandhai aims to use the virtual space to educate and inspire the student community about our indigenous handicrafts and culture.",
+    "ta": "நம் நாட்டின் மரபுவழிக் கைவினைகள் மற்றும் பண்பாடு பற்றிய அறிவையும் ஊக்கத்தையும் மாணவர் சமூகத்திற்கு வழங்க இணையவெளியைப் பயன்படுத்துவதே SSNsandhai-யின் நோக்கம்."
+  }
+];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { bi, categories, entries, events, gallery, questions } from '../src/content.js';
+import { bi, categories, entries, events, gallery, questions, weavingFeature, heritageGames } from '../src/content.js';
 import { saaralStory } from '../src/saaral-story.js';
 import { scoreAnswers } from '../src/quiz.js';
 
@@ -67,6 +67,15 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(app.innerHTML.includes('Our roots.'));
   assert.ok(!app.innerHTML.includes('&lt;br&gt;'));
   assert.ok(app.innerHTML.includes('<em>Still growing.</em>'));
+  assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
+  location.pathname='/practice/weaving-demonstration';pop();
+  assert.ok(app.innerHTML.includes('<video controls preload="metadata"'));
+  assert.ok(app.innerHTML.includes('/assets/videos/weaving.mp4'));
+  assert.ok(!app.innerHTML.includes('SAMPLE CONTENT'));
+  assert.ok(!app.innerHTML.includes('autoplay'));
+  location.pathname='/quiz';pop();
+  assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
+  assert.ok(app.innerHTML.includes('Play Paramapadam'));
   const paths=['/about','/practice','/product','/perspectives','/events','/events/saaral','/archive','/community','/quiz','/perspectives/saaral-story','/practice/kolam','/missing'];
   for(const path of paths){location.pathname=path;pop();assert.ok(app.innerHTML.includes('<main'),path);assert.ok(!app.innerHTML.includes('undefined'),path);}
   location.pathname='/perspectives/saaral-story';pop();
@@ -89,7 +98,7 @@ test('application renders all public pages, language switching and quiz flow', a
   clickAction('close-viewer');assert.equal(viewer.open,false);
 });
 test('Vercel output contains every module and local asset', async () => {
-  for(const file of ['index.html','styles.css','src/app.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg'])await access('dist/'+file);
+  for(const file of ['index.html','styles.css','src/app.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg','assets/videos/weaving.mp4'])await access('dist/'+file);
   const config=JSON.parse(await readFile('vercel.json','utf8'));
   assert.equal(config.outputDirectory,'dist');
 });

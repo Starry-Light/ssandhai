@@ -90,3 +90,16 @@ export const aboutBrief = [
     "ta": "நம் நாட்டின் மரபுவழிக் கைவினைகள் மற்றும் பண்பாடு பற்றிய அறிவையும் ஊக்கத்தையும் மாணவர் சமூகத்திற்கு வழங்க இணையவெளியைப் பயன்படுத்துவதே SSNsandhai-யின் நோக்கம்."
   }
 ];
+
+export const weavingFeature = {
+  id:'weaving-demonstration', category:'practice', sample:false,
+  kind:bi('Weaving · Video','நெசவு · காணொளி'),
+  title:bi('Weaving, one strand at a time','இழை இழையாக நெசவு'),
+  summary:bi('Watch a short weaving demonstration shared with the SSN Sandhai archive.','SSN சந்தைக் காப்பகத்திற்காகப் பகிரப்பட்ட சிறிய நெசவு செயல்விளக்கக் காணொளியைக் காணுங்கள்.'),
+  art:'basket',
+  body:[bi('Weaving is part of the knowledge we carry through making. This short video adds a moving record of the practice to the Sandhai collection.','பொருட்களை உருவாக்குவதன் மூலம் நாம் தொடரும் அறிவின் ஒரு பகுதி நெசவு. இந்தச் சிறு காணொளி, அப்பயிற்சியின் அசைவுப் பதிவாக சந்தைத் தொகுப்பில் இணைகிறது.')],
+  media:[{type:'video',src:'/assets/videos/weaving.mp4',caption:bi('Weaving demonstration · Video contributor not recorded','நெசவு செயல்விளக்கம் · காணொளிப் பங்களிப்பாளர் பெயர் பதிவு செய்யப்படவில்லை')}]
+};
+export const heritageGames = {
+  paramapadam: {url:'https://paramapadam-client.vercel.app/',name:bi('Paramapadam','பரமபதம்')}
+};

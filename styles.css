@@ -34,3 +34,6 @@ html[lang=ta] h1{font-size:clamp(2.4rem,4.8vw,4.6rem);line-height:1.4;letter-spa
 
 /* Approved Sandhai marketplace logo */
 .sandhai-logo{display:block;width:220px;max-width:220px;max-height:84px;height:auto;object-fit:contain}@media(max-width:800px){.sandhai-logo{width:190px;max-width:190px;max-height:75px}}@media(max-width:560px){.sandhai-logo{width:145px;max-width:145px;max-height:58px}}@media(max-width:360px){.sandhai-logo{width:115px;max-width:115px;max-height:46px}.header-actions{gap:12px}}
+
+/* Article portrait and traditional-game context */
+.article-portrait{display:flex;align-items:center;gap:24px;margin:24px 0 30px;padding:20px;background:var(--cream);border:1px solid var(--line)}.article-portrait img{display:block;width:150px;height:150px;object-fit:contain;flex-shrink:0}.article-portrait figcaption{font-size:.9rem;color:var(--muted);line-height:1.85}.game-source{display:inline-block;margin-top:14px;font-size:.8rem;color:var(--red);text-decoration:underline;text-underline-offset:4px}.game-teaser{margin-top:12px!important}.paramapadam-panel{align-items:flex-start}.paramapadam-panel .button{margin-top:35px}@media(max-width:560px){.article-portrait{flex-direction:column;align-items:flex-start;padding:20px;gap:15px}.paramapadam-panel .button{margin-top:0}}

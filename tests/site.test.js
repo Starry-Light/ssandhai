@@ -4,6 +4,7 @@ import { readFile, access } from 'node:fs/promises';
 import { bi, categories, entries, events, gallery, questions, weavingFeature, heritageGames } from '../src/content.js';
 import { saaralStory } from '../src/saaral-story.js';
 import { scoreAnswers } from '../src/quiz.js';
+import { kayalvizhiStory, team } from '../src/community.js';
 
 test('published editorial records have English and Tamil content', () => {
   const bilingual = value => {
@@ -69,15 +70,26 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(app.innerHTML.includes('<em>Still growing.</em>'));
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
   location.pathname='/practice/weaving-demonstration';pop();
-  assert.ok(app.innerHTML.includes('<video controls preload="metadata"'));
+  assert.ok(app.innerHTML.includes('<video controls playsinline preload="metadata"'));
+  assert.equal((app.innerHTML.match(/<video /g)||[]).length,8);
+  assert.ok(app.innerHTML.indexOf('paavu-voiceover.mp4') < app.innerHTML.indexOf('paavu-3.mp4'));
+  assert.ok(app.innerHTML.includes('Video courtesy of Kayalvizhi M. V.'));
+  assert.ok(!app.innerHTML.includes('Read transcript'));
   assert.ok(app.innerHTML.includes('/assets/videos/weaving.mp4'));
   assert.ok(!app.innerHTML.includes('SAMPLE CONTENT'));
   assert.ok(!app.innerHTML.includes('autoplay'));
   location.pathname='/quiz';pop();
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
   assert.ok(app.innerHTML.includes('Play Paramapadam'));
-  const paths=['/about','/practice','/product','/perspectives','/events','/events/saaral','/archive','/community','/quiz','/perspectives/saaral-story','/practice/kolam','/missing'];
+  const paths=['/about','/people','/practice','/product','/perspectives','/events','/events/saaral','/archive','/community','/quiz','/perspectives/saaral-story','/perspectives/kayalvizhi-life-journey','/practice/kolam','/missing'];
   for(const path of paths){location.pathname=path;pop();assert.ok(app.innerHTML.includes('<main'),path);assert.ok(!app.innerHTML.includes('undefined'),path);}
+  location.pathname='/people';pop();
+  for (const person of team) assert.ok(app.innerHTML.includes(person.name));
+  location.pathname='/perspectives/kayalvizhi-life-journey';pop();
+  assert.ok(app.innerHTML.includes('lang="en"'));
+  assert.ok(app.innerHTML.includes('kayalvizhi.jpg'));
+  assert.equal(kayalvizhiStory.body.length,15);
+  assert.equal(kayalvizhiStory.body[0].en,'My name is Kayalvizhi M. V. I am from a small village called Podaturpet in Tiruvallur district.');
   location.pathname='/perspectives/saaral-story';pop();
   assert.ok(app.innerHTML.includes('There is no fruit without a root'));
   const clickAction=(action,extra={})=>listeners.click({target:{closest(s){return s==='button'?{dataset:{action,...extra}}:null}}});

@@ -67,6 +67,7 @@ test('application renders all public pages, language switching and quiz flow', a
   globalThis.window={scrollY:0,scrollTo(){},addEventListener(_name,callback){pop=callback}};
   await import('../src/app.js');
   assert.ok(app.innerHTML.includes('Our roots.'));
+  assert.ok(app.innerHTML.includes('Game by Sanjana Y'));
   assert.ok(!app.innerHTML.includes('&lt;br&gt;'));
   assert.ok(app.innerHTML.includes('<em>Still growing.</em>'));
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
@@ -83,6 +84,7 @@ test('application renders all public pages, language switching and quiz flow', a
   location.pathname='/quiz';pop();
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
   assert.ok(app.innerHTML.includes('Play Paramapadam'));
+  assert.ok(app.innerHTML.includes(heritageGames.paramapadam.credit.en));
   const paths=['/about','/people','/practice','/product','/perspectives','/events','/events/saaral','/archive','/community','/quiz','/perspectives/saaral-story','/perspectives/kayalvizhi-life-journey','/practice/kolam','/missing'];
   for(const path of paths){location.pathname=path;pop();assert.ok(app.innerHTML.includes('<main'),path);assert.ok(!app.innerHTML.includes('undefined'),path);}
   location.pathname='/people';pop();
@@ -103,7 +105,9 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(app.innerHTML.includes('எழுத்துப்பதிவைப் படிக்க'));
   assert.ok(app.innerHTML.includes(weavingFeature.media[0].transcript.ta));
   assert.ok(!app.innerHTML.includes(weavingFeature.media[0].transcript.en));
-  location.pathname='/quiz';pop();clickAction('start-quiz');
+  location.pathname='/quiz';pop();
+  assert.ok(app.innerHTML.includes(heritageGames.paramapadam.credit.ta));
+  clickAction('start-quiz');
   questions.forEach(q=>{clickAction('',{answer:String(q.answer)});assert.ok(panel.innerHTML.includes('quiz-feedback'));clickAction('next-question')});
   assert.ok(panel.innerHTML.includes('5 / 5'));
   clickAction('start-quiz');assert.ok(panel.innerHTML.includes('1 / 5'));

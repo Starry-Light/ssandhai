@@ -74,7 +74,8 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.equal((app.innerHTML.match(/<video /g)||[]).length,8);
   assert.ok(app.innerHTML.indexOf('paavu-voiceover.mp4') < app.innerHTML.indexOf('paavu-3.mp4'));
   assert.ok(app.innerHTML.includes('Video courtesy of Kayalvizhi M. V.'));
-  assert.ok(!app.innerHTML.includes('Read transcript'));
+  assert.equal((app.innerHTML.match(/Read transcript/g)||[]).length,1);
+  assert.ok(app.innerHTML.includes(weavingFeature.media[0].transcript.en));
   assert.ok(app.innerHTML.includes('/assets/videos/weaving.mp4'));
   assert.ok(!app.innerHTML.includes('SAMPLE CONTENT'));
   assert.ok(!app.innerHTML.includes('autoplay'));
@@ -95,6 +96,10 @@ test('application renders all public pages, language switching and quiz flow', a
   const clickAction=(action,extra={})=>listeners.click({target:{closest(s){return s==='button'?{dataset:{action,...extra}}:null}}});
   clickAction('language');assert.equal(document.documentElement.lang,'ta');
   assert.ok(app.innerHTML.includes('கல்லூரியின் ஆன்மா'));
+  location.pathname='/practice/weaving-demonstration';pop();
+  assert.ok(app.innerHTML.includes('எழுத்துப்பதிவைப் படிக்க'));
+  assert.ok(app.innerHTML.includes(weavingFeature.media[0].transcript.ta));
+  assert.ok(!app.innerHTML.includes(weavingFeature.media[0].transcript.en));
   location.pathname='/quiz';pop();clickAction('start-quiz');
   questions.forEach(q=>{clickAction('',{answer:String(q.answer)});assert.ok(panel.innerHTML.includes('quiz-feedback'));clickAction('next-question')});
   assert.ok(panel.innerHTML.includes('5 / 5'));

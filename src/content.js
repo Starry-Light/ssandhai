@@ -139,6 +139,10 @@ export const weavingFeature = {
         "en": "Video courtesy of Kayalvizhi M. V. · Second-year EEE, SSN College of Engineering",
         "ta": "காணொளி உதவி: Kayalvizhi M. V. · இரண்டாம் ஆண்டு EEE, SSN பொறியியல் கல்லூரி"
       },
+      "transcript": {
+        "ta": "இன்று நம் அன்றாட வாழ்க்கையில நம்ம கையில கிடைக்கக்கூடிய லுங்கி, சேலை, கைலி இதெல்லாம் நெய்து நம்ம கைக்கு வர்றதுக்கு பல செயல் கட்ட முறைகள் இருக்கு. அதுல முதல் கட்டமா இந்த பாவு நெய்யறது வந்து இருக்கு. இந்த பாவு நெய்ஞ்சு அதுக்கப்புறமா அத தறியில ஏத்துன பிறகுதான் நம்மளால அந்த லுங்கி, சேலை இதெல்லாம் நெய்ய முடியும்.\n\nஇதுதான் வந்து அந்த பாவு நெய்யக்கூடிய ஆலை அப்படின்னு சொல்லுவோம்.\n\nஇது மாதிரி நிறைய பேர் வந்து இந்த நெசவுத் தொழிலை சார்ந்துதான் இருக்காங்க. இந்த பாவு நெய்ஞ்சாதான் அவங்களுக்கு வந்து வருமானம் கிடைக்கும்.",
+        "en": "Today, for items like lungis, sarees, and kailis that reach our hands in our everyday lives to be woven and come to us, there are many operational stages/methods. Among them, as the first stage, there is this weaving/preparing of paavu. Only after weaving/preparing this paavu and mounting it onto the loom (thari) can we weave those lungis, sarees, and such.\n\nThis is what we call the workshop/mill (aalai) where that paavu is woven/prepared.\n\nLike this, many people depend on this weaving trade. Only if this paavu is woven/prepared will they get an income."
+      },
       "width": 720,
       "height": 1280
     },
@@ -164,11 +168,11 @@ export const weavingFeature = {
         "ta": "நூல் இழுத்தல்"
       },
       "caption": {
-        "en": "Video courtesy of Kayalvizhi M. V. · Second-year EEE, SSN College of Engineering",
-        "ta": "காணொளி உதவி: Kayalvizhi M. V. · இரண்டாம் ஆண்டு EEE, SSN பொறியியல் கல்லூரி"
+        "en": "First 20 seconds · Video courtesy of Kayalvizhi M. V. · Second-year EEE, SSN College of Engineering",
+        "ta": "முதல் 20 வினாடிகள் · காணொளி உதவி: Kayalvizhi M. V. · இரண்டாம் ஆண்டு EEE, SSN பொறியியல் கல்லூரி"
       },
-      "width": 540,
-      "height": 960
+      "width": 1080,
+      "height": 1920
     },
     {
       "type": "video",

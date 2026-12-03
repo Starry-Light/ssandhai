@@ -1,4 +1,7 @@
 import { folkArts, artForPhoto, folkPracticeEntries } from '../src/folk-arts.js';
+import { pallanguzhiGame, pallanguzhiArticle } from '../src/pallanguzhi.js';
+import { koodaiFeature } from '../src/koodai-story.js';
+import { vibrationsFeature } from '../src/vibrations.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -66,11 +69,13 @@ test('application renders all public pages, language switching and quiz flow', a
   let pop;
   globalThis.window={scrollY:0,scrollTo(){},addEventListener(_name,callback){pop=callback}};
   await import('../src/app.js');
+  const renderedText=()=>app.innerHTML.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
   assert.ok(app.innerHTML.includes('Our roots.'));
   assert.ok(app.innerHTML.includes('Game by Sanjana Y'));
   assert.ok(!app.innerHTML.includes('&lt;br&gt;'));
   assert.ok(app.innerHTML.includes('<em>Still growing.</em>'));
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
+  assert.ok(app.innerHTML.includes(pallanguzhiGame.url));
   location.pathname='/practice/weaving-demonstration';pop();
   assert.ok(app.innerHTML.includes('<video controls playsinline preload="metadata"'));
   assert.equal((app.innerHTML.match(/<video /g)||[]).length,8);
@@ -84,6 +89,8 @@ test('application renders all public pages, language switching and quiz flow', a
   location.pathname='/quiz';pop();
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.url));
   assert.ok(app.innerHTML.includes('Play Paramapadam'));
+  assert.ok(app.innerHTML.includes('Play Pallanguzhi'));
+  assert.ok(app.innerHTML.includes('href="/practice/pallanguzhi"'));
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.credit.en));
   const paths=['/about','/people','/practice','/product','/perspectives','/events','/events/saaral','/archive','/community','/quiz','/perspectives/saaral-story','/perspectives/kayalvizhi-life-journey','/practice/kolam','/missing'];
   for(const path of paths){location.pathname=path;pop();assert.ok(app.innerHTML.includes('<main'),path);assert.ok(!app.innerHTML.includes('undefined'),path);}
@@ -91,11 +98,27 @@ test('application renders all public pages, language switching and quiz flow', a
   for(const entry of folkPracticeEntries){
     assert.ok(app.innerHTML.includes('href="/practice/'+entry.id+'"'));
     location.pathname='/practice/'+entry.id;pop();
-    assert.ok(app.innerHTML.includes(entry.body[0].en));
+    for(const paragraph of entry.body)assert.ok(renderedText().includes(paragraph.en),entry.id);
+    if(entry.credit)assert.ok(renderedText().includes(entry.credit.en));
+    for(const source of entry.sources||[])assert.ok(renderedText().includes(source.url));
+    for(const ref of entry.gallery||[]){const image=typeof ref==='string'?gallery.find(p=>p.id===ref):ref;assert.ok(app.innerHTML.includes(image.src));await access(image.src.slice(1));}
     assert.ok(app.innerHTML.includes(gallery.find(p=>p.id===entry.photo).src));
     assert.ok(!app.innerHTML.includes('SAMPLE CONTENT'));
     location.pathname='/practice';pop();
   }
+  for(const [route,entry] of [['/product/koodai',koodaiFeature],['/practice/pallanguzhi',pallanguzhiArticle],['/perspectives/vibrations-heritage-campus-culture',vibrationsFeature]]){
+    location.pathname=route;pop();
+    assert.ok(!app.innerHTML.includes('SAMPLE CONTENT'),route);
+    assert.ok(app.innerHTML.includes(entry.title.en),route);
+    for(const section of entry.sections||[{paragraphs:entry.body}])for(const paragraph of section.paragraphs)assert.ok(renderedText().includes(paragraph.en),route);
+  }
+  location.pathname='/product';pop();
+  assert.ok(app.innerHTML.includes(koodaiFeature.cover.src));
+  location.pathname='/product/koodai';pop();
+  assert.ok(renderedText().includes('the spouse of Shanmugam'));
+  for(const source of koodaiFeature.sources)assert.ok(app.innerHTML.includes(source.url));
+  location.pathname='/perspectives/vibrations-heritage-campus-culture';pop();
+  assert.ok(app.innerHTML.includes(vibrationsFeature.externalUrl));
   location.pathname='/people';pop();
   for (const person of team) assert.ok(app.innerHTML.includes(person.name));
   location.pathname='/perspectives/kayalvizhi-life-journey';pop();
@@ -110,7 +133,7 @@ test('application renders all public pages, language switching and quiz flow', a
   clickAction('language');assert.equal(document.documentElement.lang,'ta');
   assert.ok(app.innerHTML.includes('கல்லூரியின் ஆன்மா'));
   for(const art of folkArts)assert.ok(app.innerHTML.includes(art.brief.ta));
-  for(const entry of folkPracticeEntries){location.pathname='/practice/'+entry.id;pop();assert.ok(app.innerHTML.includes(entry.body[0].ta));assert.ok(app.innerHTML.includes(entry.title.ta));}
+  for(const entry of folkPracticeEntries){location.pathname='/practice/'+entry.id;pop();assert.ok(renderedText().includes(entry.body[0].ta));assert.ok(app.innerHTML.includes(entry.title.ta));}
   location.pathname='/practice/weaving-demonstration';pop();
   assert.ok(app.innerHTML.includes('எழுத்துப்பதிவைப் படிக்க'));
   assert.ok(app.innerHTML.includes(weavingFeature.media[0].transcript.ta));
@@ -135,7 +158,7 @@ test('application renders all public pages, language switching and quiz flow', a
   clickAction('close-viewer');assert.equal(viewer.open,false);
 });
 test('Vercel output contains every module and local asset', async () => {
-  for(const file of ['index.html','styles.css','src/app.js','src/folk-arts.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg','assets/videos/weaving.mp4'])await access('dist/'+file);
+  for(const file of ['index.html','styles.css','src/app.js','src/folk-arts.js','src/dance-articles.js','src/koodai-story.js','src/pallanguzhi.js','src/vibrations.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/pallanguzhi.svg','assets/photos/karagam-detail.webp','assets/photos/koodai-4733.webp','assets/photos/koodai-4736.webp','assets/photos/koodai-4737.webp','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg','assets/videos/weaving.mp4'])await access('dist/'+file);
   const config=JSON.parse(await readFile('vercel.json','utf8'));
   assert.equal(config.outputDirectory,'dist');
 });

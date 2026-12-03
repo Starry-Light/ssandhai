@@ -182,3 +182,12 @@ Paramapadam credits Sanjana Y on the homepage, quiz page and footer in both inte
 ## Team portraits
 
 Dr. Nimeshika Venkatesan’s portrait uses the supplied `IMG_3570.HEIC`; Irfan Akthar A’s uses `Irfan_Pic.jpg`. Browser-compatible WebP copies are in `assets/`. Both appear in black and white through CSS, preserving the original photo files. Nimeshika’s profile is shown on About and People; Irfan’s photo appears on People.
+
+
+## Consolidated heritage updates
+
+- `src/dance-articles.js` contains the supplied Oyilāṭṭam, Kāvaḍi Āṭṭam, Karakāṭṭam and Cilampāṭṭam articles, with light language corrections, preserved diacritics and credit to Akshayalakshmi S. The supplied English contributions remain in English in Tamil mode, with an explanatory note. Fire Cilampam uses the corresponding paragraph from the same contribution. Source links are attached to each article.
+- The requested archive originals are paired with their Practice articles: Oyilattam uses saaral-18 and saaral-19; Kavadi uses saaral-31 and saaral-32; Karagattam uses saaral-25 and saaral-26, plus the supplied Karagam_PC_NV detail photo credited to Dr. Nimeshika Venkatesan.
+- `src/koodai-story.js` replaces the sample Product entry with the supplied wire basket, made in 2023 for Dr. Nimeshika Venkatesan by the spouse of SSN non-teaching staff member Shanmugam. Three selected photos from the supplied basket folder are published as WebP. No photographer or maker name beyond the supplied information is inferred. The Homegrown and ELLE articles are linked for comparison. Basket originals and ZIP are ignored and excluded from the build.
+- `src/pallanguzhi.js` contains the supplied game writeup and link, credited to Sanjana Y. Pallanguzhi is discoverable from the homepage, quiz page, footer and its own Practice article. Its board illustration is an SVG, not a screenshot of the external game.
+- `src/vibrations.js` links the Heritage and campus culture edition of Vibrations, Department of Science and Humanities, SSN, under Perspectives. The Canva edition opens externally.

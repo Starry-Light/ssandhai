@@ -41,3 +41,15 @@ Credits are based on the supplied contributor folders. Uncredited images are mar
 | saaral-35 | Kavadi under the lights | Photographer not recorded | Shorlisted with tags/Kavadi_2.JPG |
 | saaral-36 | An Oyilattam silhouette | Photographer not recorded | Shorlisted with tags/Oyilattam_1.JPG |
 | saaral-37 | Silambam on stage | Photographer not recorded | Shorlisted with tags/Silambam_2.JPG |
+
+
+## Additional article photographs
+
+| Published asset | Supplied source | Credit |
+| --- | --- | --- |
+| karagam-detail.webp | Karagam_PC_NV.jpeg | Dr. Nimeshika Venkatesan |
+| koodai-4733.webp | basket/IMG_4733.jpeg | Photographer not recorded |
+| koodai-4736.webp | basket/IMG_4736.jpeg | Photographer not recorded |
+| koodai-4737.webp | basket/IMG_4737.jpeg | Photographer not recorded |
+
+These are article photographs; the original 37-photo Saaral archive and its contributor credits are retained. Images were oriented and resized to at most 1600 pixels, converted to WebP, and exported without embedded EXIF metadata.

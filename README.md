@@ -174,6 +174,6 @@ Six new videos use 720p at 1.2 Mbps. Nool izhutthal was rebuilt directly from th
 
 ## Performance introductions
 
-`src/folk-arts.js` contains short English/Tamil introductions for Oyilattam, Karagattam, Kavadi Attam, Silambam, Fire Silambam and Parai Isai. They appear with credited archive photos on the Practice page and Saaral feature, and in the photo viewer for explicitly mapped photos. General stage photos are not assigned an art form. The supplied Saaral feature text remains unchanged. Background references: [Thanjavur Tourism Promotion Council](https://thanjavurtourism.org/folk-arts/) and [Silambam Federation](https://www.silambamfederation.org/rules-and-regulations).
+`src/folk-arts.js` contains short English/Tamil introductions for Oyilattam, Karagattam, Kavadi Attam, Silambam, Fire Silambam and Parai Isai. Each is a published Practice entry with its own photo, credit and bilingual description page at `/practice/<art-id>`. The Saaral feature links to these entries, and descriptions also appear in the photo viewer for explicitly mapped photos. General stage photos are not assigned an art form. The supplied Saaral feature text remains unchanged. Background references: [Thanjavur Tourism Promotion Council](https://thanjavurtourism.org/folk-arts/) and [Silambam Federation](https://www.silambamfederation.org/rules-and-regulations).
 
 Paramapadam credits Sanjana Y on the homepage, quiz page and footer in both interface languages. The credit is maintained in `heritageGames.paramapadam.credit` in `src/content.js`.

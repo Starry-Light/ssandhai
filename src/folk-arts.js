@@ -48,3 +48,16 @@ export const folkArts = [
 ];
 
 export const artForPhoto = id => folkArts.find(art => art.photos.includes(id));
+
+// Publish each identified tradition as a real Practice article with its credited photograph.
+export const folkPracticeEntries = folkArts.map(art => ({
+  id: art.id,
+  category: 'practice',
+  sample: false,
+  kind: art.kind,
+  title: art.name,
+  summary: bi(art.brief.en.split('. ')[0] + '.', art.brief.ta.split('. ')[0] + '.'),
+  photo: art.photo,
+  body: [art.brief],
+  source: art.source
+}));

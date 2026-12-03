@@ -1,4 +1,4 @@
-import { folkArts, artForPhoto } from '../src/folk-arts.js';
+import { folkArts, artForPhoto, folkPracticeEntries } from '../src/folk-arts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -87,6 +87,15 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(app.innerHTML.includes(heritageGames.paramapadam.credit.en));
   const paths=['/about','/people','/practice','/product','/perspectives','/events','/events/saaral','/archive','/community','/quiz','/perspectives/saaral-story','/perspectives/kayalvizhi-life-journey','/practice/kolam','/missing'];
   for(const path of paths){location.pathname=path;pop();assert.ok(app.innerHTML.includes('<main'),path);assert.ok(!app.innerHTML.includes('undefined'),path);}
+  location.pathname='/practice';pop();
+  for(const entry of folkPracticeEntries){
+    assert.ok(app.innerHTML.includes('href="/practice/'+entry.id+'"'));
+    location.pathname='/practice/'+entry.id;pop();
+    assert.ok(app.innerHTML.includes(entry.body[0].en));
+    assert.ok(app.innerHTML.includes(gallery.find(p=>p.id===entry.photo).src));
+    assert.ok(!app.innerHTML.includes('SAMPLE CONTENT'));
+    location.pathname='/practice';pop();
+  }
   location.pathname='/people';pop();
   for (const person of team) assert.ok(app.innerHTML.includes(person.name));
   location.pathname='/perspectives/kayalvizhi-life-journey';pop();
@@ -101,6 +110,7 @@ test('application renders all public pages, language switching and quiz flow', a
   clickAction('language');assert.equal(document.documentElement.lang,'ta');
   assert.ok(app.innerHTML.includes('கல்லூரியின் ஆன்மா'));
   for(const art of folkArts)assert.ok(app.innerHTML.includes(art.brief.ta));
+  for(const entry of folkPracticeEntries){location.pathname='/practice/'+entry.id;pop();assert.ok(app.innerHTML.includes(entry.body[0].ta));assert.ok(app.innerHTML.includes(entry.title.ta));}
   location.pathname='/practice/weaving-demonstration';pop();
   assert.ok(app.innerHTML.includes('எழுத்துப்பதிவைப் படிக்க'));
   assert.ok(app.innerHTML.includes(weavingFeature.media[0].transcript.ta));

@@ -16,6 +16,9 @@ export const kayalvizhi = {
 export const team = [
   {
     "name": "Dr. Nimeshika Venkatesan",
+    "photo": "/assets/nimeshika-portrait.webp",
+    "photoWidth": 1200,
+    "photoHeight": 1600,
     "initials": "NV",
     "role": {
       "en": "Principal Investigator",
@@ -28,6 +31,9 @@ export const team = [
   },
   {
     "name": "Irfan Akthar A",
+    "photo": "/assets/irfan-portrait.webp",
+    "photoWidth": 1468,
+    "photoHeight": 1600,
     "initials": "IA",
     "role": {
       "en": "Student team",

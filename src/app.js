@@ -1,3 +1,4 @@
+import { folkArts, artForPhoto } from './folk-arts.js';
 import { bi, settings, categories, entries, events, clubs, questions, purpose, aboutBrief, weavingFeature, heritageGames } from './content.js';
 
 import { saaralStory } from './saaral-story.js';
@@ -46,7 +47,7 @@ const photoCredit = item => `<span class="photo-credit">${t(item.credit)}</span>
 const photoFigure = (id,cls='',lazy=true) => {const item=photoById(id);return `<figure class="photo-figure ${cls}">${photo(item,'',lazy)}<figcaption>${photoCredit(item)}</figcaption></figure>`;};
 const featuredPhotos = ['saaral-17','saaral-28','saaral-27','saaral-24'].map(photoById);
 function galleryTile(item) {return `<button class="gallery-tile" data-gallery="${item.id}" aria-label="${say('View photograph: ','புகைப்படத்தைக் காண்க: ')}${t(item.title)}">${photo(item)}<span>${t(item.title)}${photoCredit(item)}</span></button>`;}
-function performanceAlbum() {return `<section class="performance-album"><p class="eyebrow">${say('FROM THE COMMUNITY PHOTO ARCHIVE','சமூகப் புகைப்படக் காப்பகத்திலிருந்து')}</p><h2>${say('Traditions, in motion.','அசைவில் வாழும் மரபுகள்.')}</h2><p>${say('Saaral performances, seen through the lenses of the SSN community.','SSN சமூகத்தின் பார்வையில் சாரல் கலை நிகழ்வுகள்.')}</p><div class="archive-preview">${featuredPhotos.map(galleryTile).join('')}</div>${link('archive',say('Explore all photographs','அனைத்துப் புகைப்படங்களையும் காண்க'),'text-link')}</section>`;}
+function performanceAlbum() {return `<section class="performance-album"><p class="eyebrow">${say('FROM THE COMMUNITY PHOTO ARCHIVE','சமூகப் புகைப்படக் காப்பகத்திலிருந்து')}</p><h2>${say('Traditions, in motion.','அசைவில் வாழும் மரபுகள்.')}</h2><p>${say('Meet the dance, music and martial traditions in Saaral’s performances.','சாரல் நிகழ்ச்சிகளில் இடம்பெறும் நடனம், இசை, தற்காப்புக் கலை மரபுகளை அறிந்துகொள்ளுங்கள்.')}</p><div class="folk-arts-grid">${folkArts.map(art=>`<article class="folk-art-card" data-art="${art.id}">${galleryTile(photoById(art.photo))}<p class="eyebrow">${t(art.kind)}</p><h3>${t(art.name)}</h3><p class="folk-art-brief">${t(art.brief)}</p></article>`).join('')}</div><details class="folk-art-sources"><summary>${say('About these introductions','இந்த அறிமுகங்கள் பற்றி')}</summary><p>${say('Background references:','பின்னணித் தகவல்களுக்கான ஆதாரங்கள்:')} <a href="https://thanjavurtourism.org/folk-arts/">${say('Thanjavur Tourism Promotion Council','தஞ்சாவூர் சுற்றுலா மேம்பாட்டுக் குழுமம்')}</a> · <a href="https://www.silambamfederation.org/rules-and-regulations">${say('Silambam Federation','சிலம்பம் கூட்டமைப்பு')}</a></p></details>${link('archive',say('Explore all photographs','அனைத்துப் புகைப்படங்களையும் காண்க'),'text-link')}</section>`;}
 
 function currentRoute() { return decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,'')); }
 
@@ -178,7 +179,7 @@ function openGallery(id){
 
  const list=currentRoute()==='archive'?gallery.filter(g=>galleryFilter==='all'||g.group===galleryFilter):gallery;const i=list.findIndex(g=>g.id===id),g=list[i];if(!g)return;
 
- viewer.innerHTML=`<button class="viewer-close" data-action="close-viewer" aria-label="${say('Close image','படத்தை மூடு')}">×</button>${photo(g,'viewer-image',false)}<div class="viewer-caption"><div><h2 id="viewer-title">${t(g.title)}</h2><p>${t(g.credit)}</p></div><div class="viewer-controls"><button data-gallery="${list[(i-1+list.length)%list.length].id}" aria-label="${say('Previous image','முந்தைய படம்')}">‹</button><span>${i+1} / ${list.length}</span><button data-gallery="${list[(i+1)%list.length].id}" aria-label="${say('Next image','அடுத்த படம்')}">›</button></div></div>`;
+ viewer.innerHTML=`<button class="viewer-close" data-action="close-viewer" aria-label="${say('Close image','படத்தை மூடு')}">×</button>${photo(g,'viewer-image',false)}<div class="viewer-caption"><div><h2 id="viewer-title">${t(g.title)}</h2><p>${t(g.credit)}</p>${artForPhoto(g.id)?`<p class="viewer-art-brief">${t(artForPhoto(g.id).brief)}</p>`:''}</div><div class="viewer-controls"><button data-gallery="${list[(i-1+list.length)%list.length].id}" aria-label="${say('Previous image','முந்தைய படம்')}">‹</button><span>${i+1} / ${list.length}</span><button data-gallery="${list[(i+1)%list.length].id}" aria-label="${say('Next image','அடுத்த படம்')}">›</button></div></div>`;
 
  if(!viewer.open)viewer.showModal();
 

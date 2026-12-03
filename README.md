@@ -170,3 +170,8 @@ The seven originals total 973,842,480 bytes; the H.264/AAC web copies total 55,9
 “My Life Journey – The Story of a Powerloom Weaver\'s Daughter” is attributed to Kayalvizhi M. V. Its title and all 15 English paragraphs are unchanged. In Tamil mode, the surrounding interface is translated, while the original contribution stays in English with an explanatory note. Handloom and powerloom terminology follows the supplied material; the autobiography is a first-person contribution rather than an editorial rewrite.
 
 Six new videos use 720p at 1.2 Mbps. Nool izhutthal was rebuilt directly from the unchanged original as a first-20-second excerpt at 1080 × 1920, H.264 video targeting 3.4 Mbps and AAC audio at 128 kbps. Its approximately 9.2 MB web copy replaces the previous full-length 540p copy, preserves portrait orientation and the excerpt’s audio, and keeps MP4 metadata before the media data for faster startup. The page caption identifies the excerpt in both languages.
+
+
+## Performance introductions
+
+`src/folk-arts.js` contains short English/Tamil introductions for Oyilattam, Karagattam, Kavadi Attam, Silambam, Fire Silambam and Parai Isai. They appear with credited archive photos on the Practice page and Saaral feature, and in the photo viewer for explicitly mapped photos. General stage photos are not assigned an art form. The supplied Saaral feature text remains unchanged. Background references: [Thanjavur Tourism Promotion Council](https://thanjavurtourism.org/folk-arts/) and [Silambam Federation](https://www.silambamfederation.org/rules-and-regulations).

@@ -43,3 +43,8 @@ html[lang=ta] h1{font-size:clamp(2.4rem,4.8vw,4.6rem);line-height:1.4;letter-spa
 
 /* Match each video’s native orientation, including portrait recordings. */
 .article-media video{width:auto;height:auto;max-width:100%;max-height:80vh;aspect-ratio:auto;object-fit:contain;margin-inline:auto}
+
+/* Short introductions beside the identified performance photographs. */
+.folk-arts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:28px}.folk-art-card{min-width:0}.folk-art-card .gallery-tile{display:block;width:100%}.folk-art-card .gallery-tile img{aspect-ratio:4/3;object-fit:contain;background:var(--cream)}.folk-art-card>.eyebrow{margin-top:14px}.folk-art-card h3{font-size:1.45rem;margin:7px 0 12px}.folk-art-brief{font-size:1rem;line-height:1.8}.folk-art-sources{margin-top:28px}.folk-art-sources summary{cursor:pointer;color:var(--red)}.folk-art-sources p{margin-top:12px;font-size:.875rem}.folk-art-sources a{text-decoration:underline;text-underline-offset:3px}.viewer-caption .viewer-art-brief{font-size:1rem;line-height:1.7;max-width:60ch;margin-top:14px}.viewer-caption>div:first-child{min-width:0;flex:1 1 260px}
+@media(max-width:950px){.folk-arts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.folk-arts-grid{grid-template-columns:1fr;gap:30px}}

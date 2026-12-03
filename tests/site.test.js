@@ -1,3 +1,4 @@
+import { folkArts, artForPhoto } from '../src/folk-arts.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -14,7 +15,7 @@ test('published editorial records have English and Tamil content', () => {
       assert.ok(value.ta?.trim(), 'Tamil copy missing');
     } else Object.values(value).forEach(bilingual);
   };
-  [categories, entries, events, gallery, questions, saaralStory].forEach(bilingual);
+  [categories, entries, events, gallery, questions, saaralStory, folkArts].forEach(bilingual);
 });
 test('content IDs are unique and references resolve', async () => {
   const all = [...entries, saaralStory];
@@ -93,9 +94,11 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.equal(kayalvizhiStory.body[0].en,'My name is Kayalvizhi M. V. I am from a small village called Podaturpet in Tiruvallur district.');
   location.pathname='/perspectives/saaral-story';pop();
   assert.ok(app.innerHTML.includes('There is no fruit without a root'));
+  for(const art of folkArts){assert.ok(app.innerHTML.includes(art.brief.en));assert.ok(app.innerHTML.includes(art.photo));}
   const clickAction=(action,extra={})=>listeners.click({target:{closest(s){return s==='button'?{dataset:{action,...extra}}:null}}});
   clickAction('language');assert.equal(document.documentElement.lang,'ta');
   assert.ok(app.innerHTML.includes('கல்லூரியின் ஆன்மா'));
+  for(const art of folkArts)assert.ok(app.innerHTML.includes(art.brief.ta));
   location.pathname='/practice/weaving-demonstration';pop();
   assert.ok(app.innerHTML.includes('எழுத்துப்பதிவைப் படிக்க'));
   assert.ok(app.innerHTML.includes(weavingFeature.media[0].transcript.ta));
@@ -110,12 +113,15 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(app.innerHTML.includes('Photo: Mallesh'));
   clickAction('',{gallery:gallery.find(g=>g.group==='music').id});
   assert.equal(viewer.open,true);
+  assert.ok(!viewer.innerHTML.includes('viewer-art-brief'));
   assert.ok(viewer.innerHTML.includes('Mallesh'));
   assert.ok(!viewer.innerHTML.includes('Photo placeholder'));
+  clickAction('',{gallery:'saaral-24'});
+  assert.ok(viewer.innerHTML.includes(artForPhoto('saaral-24').brief.en));
   clickAction('close-viewer');assert.equal(viewer.open,false);
 });
 test('Vercel output contains every module and local asset', async () => {
-  for(const file of ['index.html','styles.css','src/app.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg','assets/videos/weaving.mp4'])await access('dist/'+file);
+  for(const file of ['index.html','styles.css','src/app.js','src/folk-arts.js','src/content.js','src/quiz.js','src/saaral-story.js','assets/basket.svg','assets/flowers.svg','assets/kolam.svg','assets/food.svg','assets/arts.svg','assets/ssn-logo.svg','assets/videos/weaving.mp4'])await access('dist/'+file);
   const config=JSON.parse(await readFile('vercel.json','utf8'));
   assert.equal(config.outputDirectory,'dist');
 });

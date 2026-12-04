@@ -53,3 +53,8 @@ Credits are based on the supplied contributor folders. Uncredited images are mar
 | koodai-4737.webp | basket/IMG_4737.jpeg | Photographer not recorded |
 
 These are article photographs; the original 37-photo Saaral archive and its contributor credits are retained. Images were oriented and resized to at most 1600 pixels, converted to WebP, and exported without embedded EXIF metadata.
+
+
+## Capture dates
+
+Dates in `src/capture-dates.js` were recovered from original source metadata, separately from photographer attribution. All 37 Saaral originals retain EXIF DateTimeOriginal: 28 are dated 11 March 2025 and nine are dated 13 December 2024. The Nimeshika portrait is dated 15 October 2026; the three selected basket photographs are dated 3 December 2026. The supplied Karagam detail and Irfan portrait have no original capture date in their metadata and are labelled Date not recorded. Kayalvizhi’s portrait, Professor Murugesan’s portrait and the newsletter cover also have no verified capture date in the available source material. No date is inferred from a person’s name, a folder or a screenshot filename.

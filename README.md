@@ -169,7 +169,7 @@ The seven originals total 973,842,480 bytes; the H.264/AAC web copies total 55,9
 
 “My Life Journey – The Story of a Powerloom Weaver\'s Daughter” is attributed to Kayalvizhi M. V. Its title and all 15 English paragraphs are unchanged. In Tamil mode, the surrounding interface is translated, while the original contribution stays in English with an explanatory note. Handloom and powerloom terminology follows the supplied material; the autobiography is a first-person contribution rather than an editorial rewrite.
 
-Six new videos use 720p at 1.2 Mbps. Nool izhutthal was rebuilt directly from the unchanged original as a first-20-second excerpt at 1080 × 1920, H.264 video targeting 3.4 Mbps and AAC audio at 128 kbps. Its approximately 9.2 MB web copy replaces the previous full-length 540p copy, preserves portrait orientation and the excerpt’s audio, and keeps MP4 metadata before the media data for faster startup. The page caption identifies the excerpt in both languages.
+Six new videos use 720p at 1.2 Mbps. Nool izhutthal was rebuilt directly from the unchanged original as a first-20-second excerpt at 1080 × 1920, H.264 video targeting 3.4 Mbps and AAC audio at 128 kbps. Its approximately 9.2 MB web copy replaces the previous full-length 540p copy, preserves portrait orientation and the excerpt’s audio, and keeps MP4 metadata before the media data for faster startup. The published caption retains the contributor credit; the “First 20 seconds” label was removed at the team’s request while the clip remains unchanged.
 
 
 ## Performance introductions
@@ -191,3 +191,12 @@ Dr. Nimeshika Venkatesan’s portrait uses the supplied `IMG_3570.HEIC`; Irfan A
 - `src/koodai-story.js` replaces the sample Product entry with the supplied wire basket, made in 2023 for Dr. Nimeshika Venkatesan by the spouse of SSN non-teaching staff member Shanmugam. Three selected photos from the supplied basket folder are published as WebP. No photographer or maker name beyond the supplied information is inferred. The Homegrown and ELLE articles are linked for comparison. Basket originals and ZIP are ignored and excluded from the build.
 - `src/pallanguzhi.js` contains the supplied game writeup and link, credited to Sanjana Y. Pallanguzhi is discoverable from the homepage, quiz page, footer and its own Practice article. Its board illustration is an SVG, not a screenshot of the external game.
 - `src/vibrations.js` links the Heritage and campus culture edition of Vibrations, Department of Science and Humanities, SSN, under Perspectives. The Canva edition opens externally.
+
+
+## Original capture dates
+
+`src/capture-dates.js` records date-only values recovered from original source metadata: 37 Saaral photographs, Dr. Nimeshika’s portrait and three basket photographs use EXIF DateTimeOriginal; eight original weaving recordings use their original MP4 media creation headers. Website upload times, filesystem modification times, ZIP/OneDrive folder names and screenshot filenames are not used as capture dates. Web images still omit embedded EXIF metadata.
+
+`src/documentation.js` validates and formats dates. Published photographs (including archive tiles/viewer, article galleries, covers and portraits) and videos display “Documented on”. Missing capture dates display “Date not recorded”, with equivalent Tamil copy. Published articles have their own documentation date rather than inheriting a hero photograph’s date. Murugesan’s Saaral interview is explicitly labelled “Interview documented on: Date not recorded”; its date has not been supplied. Set an article’s `documentedOn` to a confirmed YYYY-MM-DD value to update it. Do not substitute the interview portrait date or Word document creation time.
+
+About text uses SSN Sandhai consistently. Mission action words are emphasised in both languages without rewriting the approved mission statements. Game copy awaits future contributions; Nagapandi’s interview remains unpublished until supplied.

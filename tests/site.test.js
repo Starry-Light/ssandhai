@@ -152,7 +152,7 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.equal(kayalvizhiStory.body[0].en,'My name is Kayalvizhi M. V. I am from a small village called Podaturpet in Tiruvallur district.');
   location.pathname='/perspectives/saaral-story';pop();
   assert.ok(app.innerHTML.includes('There is no fruit without a root'));
-  assert.ok(app.innerHTML.includes('Interview documented on: Date not recorded'));
+  assert.ok(app.innerHTML.includes('Interview documented on: <time datetime="2025-07-22">22 July 2025</time>'));
   for(const art of folkArts){assert.ok(app.innerHTML.includes(art.brief.en));assert.ok(app.innerHTML.includes(art.photo));}
   const clickAction=(action,extra={})=>listeners.click({target:{closest(s){return s==='button'?{dataset:{action,...extra}}:null}}});
   clickAction('language');assert.equal(document.documentElement.lang,'ta');

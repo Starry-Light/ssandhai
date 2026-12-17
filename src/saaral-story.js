@@ -1,6 +1,6 @@
 import { bi } from './content.js';
 export const saaralStory = {
-  id:'saaral-story', category:'perspectives', kind:bi('Community feature','சமூகச் சிறப்புக் கட்டுரை'),
+  id:'saaral-story', documentedOn:'2025-07-22', category:'perspectives', kind:bi('Community feature','சமூகச் சிறப்புக் கட்டுரை'),
   title:bi('The Soul of the College: How Saaral Keeps Tamil Heritage Alive','கல்லூரியின் ஆன்மா: தமிழ் மரபை உயிர்ப்புடன் காக்கும் சாரல்'),
   summary:bi('From a small Tamil mandram to a river of living traditions. The people, memories and shared purpose behind Saaral.','ஒரு சிறிய தமிழ் மன்றத்திலிருந்து மரபுகளின் நதியாக: சாரலின் மனிதர்கள், நினைவுகள், பகிரப்பட்ட நோக்கம்.'),
   art:'arts', photo:'saaral-14', sample:false,

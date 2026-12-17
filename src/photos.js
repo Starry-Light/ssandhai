@@ -741,10 +741,10 @@ export const photos = [
     },
     "group": "silambam",
     "credit": {
-      "en": "Photographer not recorded",
-      "ta": "புகைப்படக் கலைஞர் பெயர் பதிவு செய்யப்படவில்லை"
+      "en": "Photo: SSN Photography Club",
+      "ta": "புகைப்படம்: SSN Photography Club"
     },
-    "photographer": null,
+    "photographer": "SSN Photography Club",
     "source": "OneDrive_1_11-30-2026/Shorlisted with tags/Fire_Silambam_1.JPG",
     "sourceSha256": "e23a6f61c286a716765e10b7a22dda18f7f6db3c0c01e66ea8f8af2fa9dedfc6"
   },
@@ -763,10 +763,10 @@ export const photos = [
     },
     "group": "dance",
     "credit": {
-      "en": "Photographer not recorded",
-      "ta": "புகைப்படக் கலைஞர் பெயர் பதிவு செய்யப்படவில்லை"
+      "en": "Photo: SSN Photography Club",
+      "ta": "புகைப்படம்: SSN Photography Club"
     },
-    "photographer": null,
+    "photographer": "SSN Photography Club",
     "source": "OneDrive_1_11-30-2026/Shorlisted with tags/Kavadi_2.JPG",
     "sourceSha256": "f71b0ce568752d9e7ca102af61617cb3dde3a3b658d80c285e8408e2309da67b"
   },
@@ -785,10 +785,10 @@ export const photos = [
     },
     "group": "dance",
     "credit": {
-      "en": "Photographer not recorded",
-      "ta": "புகைப்படக் கலைஞர் பெயர் பதிவு செய்யப்படவில்லை"
+      "en": "Photo: SSN Photography Club",
+      "ta": "புகைப்படம்: SSN Photography Club"
     },
-    "photographer": null,
+    "photographer": "SSN Photography Club",
     "source": "OneDrive_1_11-30-2026/Shorlisted with tags/Oyilattam_1.JPG",
     "sourceSha256": "61d5bc8c4268ec88efe59bc656e48a17dd3cd0524238823c12267b3b55a1ad55"
   },
@@ -807,10 +807,10 @@ export const photos = [
     },
     "group": "silambam",
     "credit": {
-      "en": "Photographer not recorded",
-      "ta": "புகைப்படக் கலைஞர் பெயர் பதிவு செய்யப்படவில்லை"
+      "en": "Photo: SSN Photography Club",
+      "ta": "புகைப்படம்: SSN Photography Club"
     },
-    "photographer": null,
+    "photographer": "SSN Photography Club",
     "source": "OneDrive_1_11-30-2026/Shorlisted with tags/Silambam_2.JPG",
     "sourceSha256": "0fb6eccf0ac20261b0b3bcd3c8a337784481f65ddf449bb25f5eecc97c10549d"
   }

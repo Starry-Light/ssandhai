@@ -115,7 +115,7 @@ test('application renders all public pages, language switching and quiz flow', a
   for(const word of ['Build','Curate','Nurture','Kindle','Support','Contribute'])assert.ok(app.innerHTML.includes('<strong>'+word+'</strong>'));
   assert.ok(!app.innerHTML.includes('SSNandhai'));
   assert.ok(!app.innerHTML.includes('SSNsandhai'));
-  assert.ok(app.innerHTML.includes('15 October 2026'));
+  assert.ok(!app.innerHTML.includes('15 October 2026'));
   location.pathname='/practice';pop();
   for(const entry of folkPracticeEntries){
     assert.ok(app.innerHTML.includes('href="/practice/'+entry.id+'"'));
@@ -143,9 +143,11 @@ test('application renders all public pages, language switching and quiz flow', a
   assert.ok(app.innerHTML.includes(vibrationsFeature.externalUrl));
   location.pathname='/people';pop();
   for (const person of team) assert.ok(app.innerHTML.includes(person.name));
+  for (const card of app.innerHTML.match(/<article class="team-person[\s\S]*?<\/article>/g)) assert.ok(!card.includes('documentation-date'));
   location.pathname='/perspectives/kayalvizhi-life-journey';pop();
   assert.ok(app.innerHTML.includes('lang="en"'));
   assert.ok(app.innerHTML.includes('kayalvizhi.jpg'));
+  assert.ok(app.innerHTML.includes('<time datetime="2026-12-01">1 December 2026</time>'));
   assert.equal(kayalvizhiStory.body.length,15);
   assert.equal(kayalvizhiStory.body[0].en,'My name is Kayalvizhi M. V. I am from a small village called Podaturpet in Tiruvallur district.');
   location.pathname='/perspectives/saaral-story';pop();

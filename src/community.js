@@ -73,6 +73,7 @@ export const kayalvizhiStory = {
   "id": "kayalvizhi-life-journey",
   "category": "perspectives",
   "sample": false,
+  "documentedOn": "2026-12-01",
   "kind": {
     "en": "A contributor’s own words",
     "ta": "பங்களிப்பாளரின் சொந்த வார்த்தைகள்"

@@ -1,6 +1,6 @@
 # Community photo credits
 
-Credits are based on the supplied contributor folders. Uncredited images are marked explicitly until their photographer is identified.
+Credits are based on the supplied contributor folders. Saaral photographs without a named contributor are credited to the SSN Photography Club.
 
 | Photo | Caption | Photographer / source folder | Source file |
 | --- | --- | --- | --- |
@@ -37,10 +37,10 @@ Credits are based on the supplied contributor folders. Uncredited images are mar
 | saaral-31 | Dance with traditional props | Rithvikha | Rithvikha - EEE 4th Year/DSC03085.JPG |
 | saaral-32 | Tradition takes the stage | Rithvikha | Rithvikha - EEE 4th Year/DSC03087.JPG |
 | saaral-33 | An arc of movement | Rithvikha | Rithvikha - EEE 4th Year/DSC03093.JPG |
-| saaral-34 | A Silambam silhouette | Photographer not recorded | Shorlisted with tags/Fire_Silambam_1.JPG |
-| saaral-35 | Kavadi under the lights | Photographer not recorded | Shorlisted with tags/Kavadi_2.JPG |
-| saaral-36 | An Oyilattam silhouette | Photographer not recorded | Shorlisted with tags/Oyilattam_1.JPG |
-| saaral-37 | Silambam on stage | Photographer not recorded | Shorlisted with tags/Silambam_2.JPG |
+| saaral-34 | A Silambam silhouette | SSN Photography Club | Shorlisted with tags/Fire_Silambam_1.JPG |
+| saaral-35 | Kavadi under the lights | SSN Photography Club | Shorlisted with tags/Kavadi_2.JPG |
+| saaral-36 | An Oyilattam silhouette | SSN Photography Club | Shorlisted with tags/Oyilattam_1.JPG |
+| saaral-37 | Silambam on stage | SSN Photography Club | Shorlisted with tags/Silambam_2.JPG |
 
 
 ## Additional article photographs
